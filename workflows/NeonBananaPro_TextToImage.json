@@ -1,0 +1,54 @@
+{
+  "last_node_id": 3,
+  "last_link_id": 2,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "NeonBananaApiKey",
+      "pos": [40, 180],
+      "size": {"0": 300, "1": 80},
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "outputs": [{"name": "api_key", "type": "STRING", "links": [1], "slot_index": 0}],
+      "properties": {"Node name for S&R": "NeonBananaApiKey"},
+      "widgets_values": [""]
+    },
+    {
+      "id": 2,
+      "type": "NeonBananaProGenerate",
+      "pos": [420, 80],
+      "size": {"0": 360, "1": 250},
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [{"name": "api_key", "type": "STRING", "link": 1, "slot_index": 0}],
+      "outputs": [
+        {"name": "image", "type": "IMAGE", "links": [2], "slot_index": 0},
+        {"name": "image_url", "type": "STRING", "links": null, "slot_index": 1},
+        {"name": "request_id", "type": "STRING", "links": null, "slot_index": 2}
+      ],
+      "properties": {"Node name for S&R": "NeonBananaProGenerate"},
+      "widgets_values": ["A tiny glass greenhouse on a mossy forest floor, morning light", "1:1", "1k"]
+    },
+    {
+      "id": 3,
+      "type": "PreviewImage",
+      "pos": [850, 120],
+      "size": {"0": 320, "1": 280},
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [{"name": "images", "type": "IMAGE", "link": 2, "slot_index": 0}],
+      "properties": {"Node name for S&R": "PreviewImage"}
+    }
+  ],
+  "links": [
+    [1, 1, 0, 2, 0, "STRING"],
+    [2, 2, 0, 3, 0, "IMAGE"]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {"ds": {"scale": 0.8, "offset": [0, 0]}},
+  "version": 0.4
+}
